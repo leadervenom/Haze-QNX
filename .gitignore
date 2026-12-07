@@ -1,0 +1,15 @@
+# Build output
+build/
+*.o
+*.d
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors / OS
+.vscode/ipch/
+.DS_Store
+Thumbs.db

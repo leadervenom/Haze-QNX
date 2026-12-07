@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "template": {
+    "projectId": "hello_cpp",
+    "artifactName": "hello_cpp",
+    "buildType": "SimpleMake",
+    "language": "cpp",
+    "archlist": "x86_64,aarch64le",
+    "artifactType": "Executable"
+  }
+}

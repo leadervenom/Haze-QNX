@@ -1,0 +1,65 @@
+{
+  "version": "2.0.0",
+  "configurations": [
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "QNX: broker",
+      "gdb": "gdb",
+      "program": "${workspaceFolder}/broker/build/x86_64-debug/broker",
+      "remotePath": "broker",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": false,
+      "preLaunchTask": "QNX: build debug"
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "QNX: sensor",
+      "gdb": "gdb",
+      "program": "${workspaceFolder}/sensor/build/x86_64-debug/sensor",
+      "remotePath": "sensor",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": false,
+      "preLaunchTask": "QNX: build debug"
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "QNX: telemetry",
+      "gdb": "gdb",
+      "program": "${workspaceFolder}/telemetry/build/x86_64-debug/telemetry",
+      "remotePath": "telemetry",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": false,
+      "preLaunchTask": "QNX: build debug"
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "QNX: faultinject",
+      "gdb": "gdb",
+      "program": "${workspaceFolder}/faultinject/build/x86_64-debug/faultinject",
+      "remotePath": "faultinject",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": false,
+      "preLaunchTask": "QNX: build debug"
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "QNX: broker_ping",
+      "gdb": "gdb",
+      "program": "${workspaceFolder}/tools/broker_ping/build/x86_64-debug/broker_ping",
+      "remotePath": "broker_ping",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": false,
+      "preLaunchTask": "QNX: build debug"
+    }
+  ]
+}
