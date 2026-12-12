@@ -18,7 +18,7 @@ Design documents: [`Information/`](Information/).
 | `sensor/` | Program 1: sensor (P40), alarm (P50), watchdog (P45), reporter (P10), ring buffer | Kesava |
 | `telemetry/` | Program 3: counters → JSON → UDP (P10) | Mahathevan |
 | `faultinject/` | Test tool: CPU hog (P25) + forged messages | Mahathevan |
-| `dashboard/` | Python UDP listener on the Windows laptop | Mahathevan |
+| `dashboard/` | Host-side displays: `dashboard.py` (simple UDP console), `web/` (C++ web dashboard) | Mahathevan |
 | `tools/broker_ping/` | Broker integration test: 1 valid + 1 of each forgery | Sai |
 | `scripts/` | `deploy.sh` (copy to VM), `run_all.sh` (start in order on VM) | Sai / Mahathevan |
 | `results/` | `baseline/`, `fixed/` CSVs and logs, `traces/` `.kev` kernel traces | Mahathevan |
@@ -36,8 +36,33 @@ sensor thread --(1) write--> ring buffer <--(4) read-- alarm thread
    broker  <--(8) forged msgs-- faultinject      reporter  |
      |  \______________________________________________ ___/
      |(6) MsgSend get counters
-  telemetry --(7) UDP JSON--> dashboard.py (Windows)
+  telemetry --(7) UDP JSON--> dashboard.py / dashboard_web.exe (Windows)
 ```
+
+## Web dashboard (`dashboard/web`, C++)
+
+The C++ web dashboard replaces the console print-out for the demo: it receives the
+same UDP JSON from `telemetry` and serves a live website with the PM2.5 gauge,
+history chart, alarm-event timeline, baseline-vs-fixed comparison, broker security
+counters and a raw-JSON inspector, refreshing every 2 s.
+
+Build (no dependencies beyond g++/MSVC and Winsock):
+
+```
+cd dashboard/web
+g++ -O2 -std=c++17 -Wall -o dashboard_web.exe dashboard_web.cpp -lws2_32
+```
+
+Run on Windows *before* starting telemetry on the VM:
+
+```
+dashboard_web.exe [--udp-port 5005] [--http-port 8080] [--log results/baseline/telemetry.jsonl]
+```
+
+Then open `http://localhost:8080` (use `--http-port 8081` if 8080 is reserved by
+another service). Both run modes can be watched live: telemetry started with
+`--mode baseline` fills the BASELINE card, `--mode fixed` fills the FIXED card,
+and the comparison table shows the delta between the two runs.
 
 ## Build (Windows)
 
